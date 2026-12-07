@@ -16,6 +16,7 @@ Run it with Node: `node "<this skill's folder>/momo.mjs" <command>`. Below, `mom
 momo list [--project <name>] [--day today] [--done]       # open to-dos, each line has its momo:id
 momo show momo:os5rnl                                     # title · project · date · messages · history
 momo add --title "Login screen" [--project <name>] [--day today]
+momo day momo:os5rnl today                               # move the date (tomorrow · YYYY-MM-DD · none)
 momo msg momo:os5rnl --did "Login screen" [--next "Tests"]
 momo attach momo:os5rnl shot.png [--did "Login screen"]
 momo done momo:os5rnl
@@ -38,7 +39,7 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 - Never edit the vault's files directly — always use `momo`.
 - Fields only, no sentences: `--title`, `--did`, `--next` take a short noun phrase of at most 40 characters. Momo writes the sentence. Write fields in the user's language, in words a non-developer understands — what was done, not file names or commit hashes.
 - There is no delete. If it is unclear whether a to-do is finished, ask before `done`.
-- When adding a to-do, set `--day` if the date is known: `--day today` for work you are doing now or the user wants done today, or the date the user gave. Leave `--day` out only for backlog with no known date.
+- When adding a to-do, set `--day` if the date is known: `--day today` for work from today's session (done now, or follow-ups found while working), or the date the user gave. Leave `--day` out only for backlog with no known date. Fix a date with `momo day <id> today`.
 - Reply to the user in the language they write in (Korean → Korean, English → English).
 - Call them "to-dos" (Korean: 할 일), not tickets.
 - The agent name is detected automatically (Claude Code, Codex). Pass `--agent "<name>"` for other tools.
