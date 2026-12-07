@@ -19,7 +19,7 @@ momo add --title "Login screen" [--project <name>] [--day today]
 momo day momo:os5rnl today                               # move the date (tomorrow · YYYY-MM-DD · none)
 momo rename momo:os5rnl --title "Login screen"           # rename; the old name stays in history
 momo edit momo:os5rnl [--post 1] --head "Email sign-in added" --did "Sign in with the email you joined with"   # fix a message an agent left (1 = newest)
-momo msg momo:os5rnl --head "Email sign-in added" --did "Sign in with the email you joined with" [--did …] [--next "Release"]   # one session = one message
+momo msg momo:os5rnl --head "Title" [--why "Intro sentence"] --did "Change" [--did …] [--result "Result"] [--next "Next step"]   # one session = one message
 momo attach momo:os5rnl shot.png [--did "Login screen"]
 momo done momo:os5rnl
 ```
@@ -39,7 +39,7 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 
 - When the user gives a `momo:` id, run `momo show` first and start from it.
 - Never edit the vault's files directly — always use `momo`.
-- Write fields in the user's language, without sentence endings: `--title` up to 40 characters, `--head` 60, each `--did` line 80 (shape in Wording below).
+- Write fields in the user's language: `--title` up to 40 characters, `--head` 60, `--why` 140, `--did` 5 lines, `--result` · `--next` 3 lines, 80 per line (shape in Wording below).
 - `rename` and `edit` only record history — they do not post to the day's chat. `edit` refuses messages a person wrote; leave a new message instead.
 - There is no delete. If it is unclear whether a to-do is finished, ask before `done`.
 - Keep to-dos big: one to-do per feature or goal (an epic). Steps, fixes, and individual bugs inside it are not new to-dos — log them on that to-do with `momo msg`. Before adding, run `momo list` and look for a to-do that already covers the work; if there is one, add messages there. Add a new to-do only for work big enough to finish on its own.
@@ -51,16 +51,22 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 
 ## Wording
 
-One session = one message, a briefing for a PM.
+One session = one message, a briefing for someone who isn't a developer. After reading it they know what changed, why, where things stand, and what's next.
 
 ```
 momo msg momo:os5rnl \
-  --head "Fixed photos jumping when opening a post (#1021)" \
-  --did "Detail screen sizes photos up front, no jump (OTA)" \
-  --did "Opening from a profile shows the post right away" \
-  --next "Check on Android"
+  --head "New messages are easier to spot" \
+  --why "A small dot now marks new messages instead of a number." \
+  --did "iPhone: accent dot on the agent icon" \
+  --did "Mac: dots by the momo label and sidebar button" \
+  --did "App icon and push: number kept" \
+  --result "Tests passed, merged to main (e1f15b01)" \
+  --next "Check the dot on iPhone and Mac"
 ```
 
-- `--head`: the result in one line, number at the end.
-- `--did`: one change per line. Note checks and releases briefly at the end ("checked in the simulator", `(OTA)`).
-- Never claim a check or release you didn't do. Skip process, file paths, and counts.
+- Momo adds the section labels (What changed · Result · Next steps) and drops empty ones. Date and agent name are shown by the app — don't repeat them.
+- Write in the user's language, natively — Korean as natural Korean, English as short, direct English. Never translate word for word, never mix the two.
+- `--head`: the change a person notices, in one line; any number at the end. `--why`: one or two sentences on what and why.
+- `--did`: one idea per line, "Area: what changed".
+- `--result`: only what you verified (tests, release, commit). Anything unchecked goes in `--next` as "check on …".
+- Plain words first; technical ids (commits, files) in parentheses. No decorative emoji.
