@@ -17,6 +17,8 @@ momo list [--project <name>] [--day today] [--done]       # open to-dos, each li
 momo show momo:os5rnl                                     # title · project · date · messages · history
 momo add --title "Login screen" [--project <name>] [--day today]
 momo day momo:os5rnl today                               # move the date (tomorrow · YYYY-MM-DD · none)
+momo rename momo:os5rnl --title "Login screen"           # rename; the old name stays in history
+momo edit momo:os5rnl [--post 1] --did "Login screen" [--next "Tests"]   # fix a message an agent left (1 = newest)
 momo msg momo:os5rnl --did "Login screen" [--next "Tests"]
 momo attach momo:os5rnl shot.png [--did "Login screen"]
 momo done momo:os5rnl
@@ -38,6 +40,7 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 - When the user gives a `momo:` id, run `momo show` first and start from it.
 - Never edit the vault's files directly — always use `momo`.
 - Fields only, no sentences: `--title`, `--did`, `--next` take a short noun phrase of at most 40 characters. Momo writes the sentence. Write fields in the user's language (see Wording below).
+- `rename` and `edit` only record history — they do not post to the day's chat. `edit` refuses messages a person wrote; leave a new message instead.
 - There is no delete. If it is unclear whether a to-do is finished, ask before `done`.
 - Keep to-dos big: one to-do per feature or goal (an epic). Steps, fixes, and individual bugs inside it are not new to-dos — log them on that to-do with `momo msg`. Before adding, run `momo list` and look for a to-do that already covers the work; if there is one, add messages there. Add a new to-do only for work big enough to finish on its own.
 - When adding a to-do, set `--day` if the date is known: `--day today` for work from today's session (done now, or follow-ups found while working), or the date the user gave. Leave `--day` out only for backlog with no known date. Fix a date with `momo day <id> today`.
