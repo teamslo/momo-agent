@@ -39,12 +39,12 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 
 - When the user gives a `momo:` id, run `momo show` first and start from it.
 - Never edit the vault's files directly — always use `momo`.
-- Write fields in the user's language: `--title` up to 40 characters, `--head` 60, `--why` 140, `--did` 5 lines, `--result` · `--next` 3 lines, 80 per line (shape in Wording below).
+- Field limits: `--title` up to 40 characters, `--head` 60, `--why` 140, `--did` 5 lines, `--result` · `--next` 3 lines, 80 per line (shape in Wording below).
 - `rename` and `edit` only record history — they do not post to the day's chat. `edit` refuses messages a person wrote; leave a new message instead.
 - There is no delete. If it is unclear whether a to-do is finished, ask before `done`.
 - Keep to-dos big: one to-do per feature or goal (an epic). Steps, fixes, and individual bugs inside it are not new to-dos — log them on that to-do with `momo msg`. Before adding, run `momo list` and look for a to-do that already covers the work; if there is one, add messages there. Add a new to-do only for work big enough to finish on its own.
 - When adding a to-do, set `--day` if the date is known: `--day today` for work from today's session (done now, or follow-ups found while working), or the date the user gave. Leave `--day` out only for backlog with no known date. Fix a date with `momo day <id> today`.
-- Reply to the user in the language they write in (Korean → Korean, English → English).
+- Use the user's language for replies and fields — natural Korean, or short, native English. Never mix the two or translate word for word.
 - Call them "to-dos" (Korean: 할 일), not tickets.
 - The agent name is detected automatically (Claude Code, Codex). Pass `--agent "<name>"` for other tools.
 - If `momo` says it cannot find the vault, ask the user to open Momo on this Mac once with iCloud on, then try again.
@@ -64,9 +64,8 @@ momo msg momo:os5rnl \
   --next "Check the dot on iPhone and Mac"
 ```
 
-- Momo adds the section labels (What changed · Result · Next steps) and drops empty ones. Date and agent name are shown by the app — don't repeat them.
-- Write in the user's language, natively — Korean as natural Korean, English as short, direct English. Never translate word for word, never mix the two.
-- `--head`: the change a person notices, in one line; any number at the end. `--why`: one or two sentences on what and why.
-- `--did`: one idea per line, "Area: what changed".
-- `--result`: only what you verified (tests, release, commit). Anything unchecked goes in `--next` as "check on …".
-- Plain words first; technical ids (commits, files) in parentheses. No decorative emoji.
+- Plain words first; technical ids (commits, files) in parentheses.
+- `--head`: the change a person notices, one line. `--why`: what and why, 1–2 sentences.
+- `--did`: one change per line, "Area: what changed".
+- `--result`: only what you verified. `--next`: what's left, including anything unchecked.
+- Momo adds the section labels and drops empty ones, and shows the date and agent — don't repeat them.
