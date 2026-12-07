@@ -29,6 +29,7 @@ Ids are what the app's [Copy ID] gives (`momo:os5rnl`); `os5rnl` also works.
 - Never edit the vault's files directly — always use `momo`.
 - Fields only, no sentences: `--title`, `--did`, `--next` take a short noun phrase of at most 40 characters. Momo writes the sentence. Write fields in the user's language, in words a non-developer understands — what was done, not file names or commit hashes.
 - There is no delete. If it is unclear whether a to-do is finished, ask before `done`.
+- Reply to the user in the language they write in (Korean → Korean, English → English).
 - Call them "to-dos" (Korean: 할 일), not tickets.
 - The agent name is detected automatically (Claude Code, Codex). Pass `--agent "<name>"` for other tools.
 - If `momo` says it cannot find the vault, ask the user to open Momo on this Mac once with iCloud on, then try again.
