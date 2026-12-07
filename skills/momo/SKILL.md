@@ -26,6 +26,7 @@ Ids are what the app's [Copy ID] gives (`momo:os5rnl`); `os5rnl` also works.
 ## First use
 
 If the user has just installed Momo or asks how to use it, explain these steps briefly in their language:
+
 1. Ask "Show me today's Momo to-dos" — open to-dos come with ids like `momo:os5rnl`.
 2. Hand over work with the id: "Continue momo:os5rnl" (Momo: to-do ⋯ › Copy ID).
 3. When done: "Log what you did in Momo" — a message and the to-do card show up in that day's chat in Momo.
@@ -37,6 +38,7 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 - Never edit the vault's files directly — always use `momo`.
 - Fields only, no sentences: `--title`, `--did`, `--next` take a short noun phrase of at most 40 characters. Momo writes the sentence. Write fields in the user's language, in words a non-developer understands — what was done, not file names or commit hashes.
 - There is no delete. If it is unclear whether a to-do is finished, ask before `done`.
+- When adding a to-do, set `--day` if the date is known: `--day today` for work you are doing now or the user wants done today, or the date the user gave. Leave `--day` out only for backlog with no known date.
 - Reply to the user in the language they write in (Korean → Korean, English → English).
 - Call them "to-dos" (Korean: 할 일), not tickets.
 - The agent name is detected automatically (Claude Code, Codex). Pass `--agent "<name>"` for other tools.
