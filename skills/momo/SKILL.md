@@ -37,10 +37,27 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 
 - When the user gives a `momo:` id, run `momo show` first and start from it.
 - Never edit the vault's files directly — always use `momo`.
-- Fields only, no sentences: `--title`, `--did`, `--next` take a short noun phrase of at most 40 characters. Momo writes the sentence. Write fields in the user's language, in words a non-developer understands — what was done, not file names or commit hashes.
+- Fields only, no sentences: `--title`, `--did`, `--next` take a short noun phrase of at most 40 characters. Momo writes the sentence. Write fields in the user's language (see Wording below).
 - There is no delete. If it is unclear whether a to-do is finished, ask before `done`.
+- Keep to-dos big: one to-do per feature or goal (an epic). Steps, fixes, and individual bugs inside it are not new to-dos — log them on that to-do with `momo msg`. Before adding, run `momo list` and look for a to-do that already covers the work; if there is one, add messages there. Add a new to-do only for work big enough to finish on its own.
 - When adding a to-do, set `--day` if the date is known: `--day today` for work from today's session (done now, or follow-ups found while working), or the date the user gave. Leave `--day` out only for backlog with no known date. Fix a date with `momo day <id> today`.
 - Reply to the user in the language they write in (Korean → Korean, English → English).
 - Call them "to-dos" (Korean: 할 일), not tickets.
 - The agent name is detected automatically (Claude Code, Codex). Pass `--agent "<name>"` for other tools.
 - If `momo` says it cannot find the vault, ask the user to open Momo on this Mac once with iCloud on, then try again.
+
+## Wording — easy to scan
+
+Readers are usually developers, so dev terms (API, commits, function names) are fine. What matters is that every message follows the same shape so it can be scanned.
+
+- **One message = one change.** Don't pack several things into one field. If a session did several things, write several messages.
+- **Shape: `where — what` (+ `→ result`).** Lead with the feature or screen, then what was done, then the reason or effect after `→` if there is one. `--next` holds one next step.
+- **Keep the order.** When logging several messages at once: what was done → what was checked (tests, deploy). Put `--next` only on the last one.
+- **Cut filler.** No empty words ("work on", "related", "etc."), no lists of file paths, no repeating the same thing.
+
+| Hard to read                           | Easy to read                          |
+| -------------------------------------- | ------------------------------------- |
+| Admin page related work etc.           | Admin prompts — changed only → faster |
+| Edit checkSet, tryPrompts, COPY_SCRIPT | Admin buttons — "Testing with AI…"    |
+| biome format, CI fixes and tests       | CI proxy check — formatting → passes  |
+| Tests and deploy done                  | Checked — 194 tests pass, deployed    |
