@@ -1,6 +1,6 @@
-# Momo for coding AIs
+# Momo skill for coding AIs
 
-Let Claude Code, Codex, and other coding AIs see, add, and complete your Momo to-dos and log what they did.
+The Momo skill lets Claude Code, Codex, and other coding AIs see, add, and complete your Momo to-dos and log what they did.
 
 Guide (한국어 · English): https://momo.damonday.im/guide
 
