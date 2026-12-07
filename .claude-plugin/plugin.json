@@ -2,5 +2,8 @@
   "name": "momo",
   "version": "0.1.0",
   "description": "Let your coding AI see, add, and complete Momo to-dos and log what it did.",
-  "author": { "name": "Momo" }
+  "author": { "name": "Damonday", "email": "team@damonday.im", "url": "https://momo.damonday.im" },
+  "homepage": "https://momo.damonday.im/guide",
+  "repository": "https://github.com/teamslo/momo-agent",
+  "icon": "./.claude-plugin/icon.png"
 }
