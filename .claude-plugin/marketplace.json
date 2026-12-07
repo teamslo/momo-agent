@@ -1,0 +1,7 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "momo-agent",
+  "owner": { "name": "Momo" },
+  "metadata": { "description": "Connect coding AIs to Momo" },
+  "plugins": [{ "name": "momo", "source": "./", "description": "Momo to-dos for your coding AI" }]
+}
