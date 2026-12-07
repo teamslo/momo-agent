@@ -23,6 +23,14 @@ momo done momo:os5rnl
 
 Ids are what the app's [Copy ID] gives (`momo:os5rnl`); `os5rnl` also works.
 
+## First use
+
+If the user has just installed Momo or asks how to use it, explain these steps briefly in their language:
+1. Ask "Show me today's Momo to-dos" — open to-dos come with ids like `momo:os5rnl`.
+2. Hand over work with the id: "Continue momo:os5rnl" (Momo: to-do ⋯ › Copy ID).
+3. When done: "Log what you did in Momo" — a message and the to-do card show up in that day's chat in Momo.
+4. When finished: "Complete it."
+
 ## Rules
 
 - When the user gives a `momo:` id, run `momo show` first and start from it.
