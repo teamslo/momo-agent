@@ -47,6 +47,7 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 - Use the user's language for replies and fields — natural Korean, or short, native English. Never mix the two or translate word for word.
 - Call them "to-dos" (Korean: 할 일), not tickets.
 - The agent name is detected automatically (Claude Code, Codex). Pass `--agent "<name>"` for other tools.
+- If `momo` output ends with a `[Momo 도구 새 판 …]` line, tell the user once in their language that a newer Momo tool is out, and run the update command on that line only if they agree.
 - If `momo` says it cannot find the vault, ask the user to open Momo on this Mac once with iCloud on, then try again.
 
 ## Wording
