@@ -39,7 +39,7 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 
 - When the user gives a `momo:` id, run `momo show` first and start from it.
 - Never edit the vault's files directly — always use `momo`.
-- Field limits: `--title` up to 40 characters, `--head` 60, `--why` 140, `--did` 5 lines, `--result` · `--next` 3 lines, 80 per line (shape in Wording below).
+- Field limits: `--title` up to 40 characters, `--head` 60, `--why` 140, `--did` 5 lines, `--result` · `--next` 3 lines, 100 per line (shape in Wording below).
 - `rename` and `edit` only record history — they do not post to the day's chat. `edit` refuses messages a person wrote; leave a new message instead.
 - There is no delete. If it is unclear whether a to-do is finished, ask before `done`.
 - Keep to-dos big: one to-do per feature or goal (an epic). Steps, fixes, and individual bugs inside it are not new to-dos — log them on that to-do with `momo msg`. Before adding, run `momo list` and look for a to-do that already covers the work; if there is one, add messages there. Add a new to-do only for work big enough to finish on its own.
@@ -52,21 +52,23 @@ If the user has just installed Momo or asks how to use it, explain these steps b
 
 ## Wording
 
-One session = one message, a briefing for someone who isn't a developer. After reading it they know what changed, why, where things stand, and what's next.
+One session = one message, a briefing for a PM who isn't a developer. After reading it they know where things stand, what changed, and what's next.
 
 ```
 momo msg momo:os5rnl \
-  --head "New messages are easier to spot" \
-  --why "A small dot now marks new messages instead of a number." \
-  --did "iPhone: accent dot on the agent icon" \
-  --did "Mac: dots by the momo label and sidebar button" \
-  --did "App icon and push: number kept" \
-  --result "Tests passed, merged to main (e1f15b01)" \
-  --next "Check the dot on iPhone and Mac"
+  --head "Momo 1.0.5 release status" \
+  --why "Mac 1.0.5 is out, and iOS 1.0.5 is waiting for App Store review." \
+  --did "Notes: you can keep notes you often open in a 'Pinned' group at the top." \
+  --did "Editing: bold, highlight, check, code, and link buttons were added." \
+  --did "Mac: ⌘+ / ⌘− changes the note text size." \
+  --result "All tests passed (e1f15b01)." \
+  --next "Once iOS is approved, we'll tell beta testers about the update."
 ```
 
-- Plain words first; technical ids (commits, files) in parentheses.
-- `--head`: the change a person notices, one line. `--why`: what and why, 1–2 sentences.
-- `--did`: one change per line, "Area: what changed".
-- `--result`: only what you verified. `--next`: what's left, including anything unchecked.
+- Write every field as full sentences (in Korean, the polite 해요 style). Don't chain noun phrases with "·".
+- Separate area and change with a colon. In Korean, never use em-dashes (—); in English they are fine.
+- Lead with what a person notices; commits and files in parentheses only when needed.
+- `--head`: the title, one line. `--why`: where things stand, 1–2 sentences.
+- `--did`: one change per line, "Area: what changed, as a sentence." → "Key changes".
+- `--result`: only what you verified. `--next`: what's left, including anything unchecked → "Next".
 - Momo adds the section labels and drops empty ones, and shows the date and agent — don't repeat them.

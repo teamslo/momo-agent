@@ -1,6 +1,6 @@
 {
   "name": "momo",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Let your coding AI see, add, and complete Momo to-dos and log what it did.",
   "author": { "name": "Damonday", "email": "team@damonday.im", "url": "https://momo.damonday.im" },
   "homepage": "https://momo.damonday.im/guide",
